@@ -1,25 +1,36 @@
 # Xuan (Shawn) Zhao · 赵暄
 
-**Radar Signal Processing · Physics-Informed AI · Research Software**
+**Radar Signal Processing · Differentiable & Physics-Informed AI · Research Software**
 
-I'm a Ph.D. researcher developing physics-informed and uncertainty-aware methods for ground-penetrating radar (GPR). I turn radar measurements into subsurface reconstructions and dielectric-property estimates, and build software that makes those results usable.
+I'm a Ph.D. researcher developing differentiable electromagnetic solvers, physics-informed inversion methods, and uncertainty-aware reconstruction tools for ground-penetrating radar (GPR). I turn radar measurements into subsurface reconstructions and dielectric-property estimates, and build reliable software and ML diagnostics tooling around those workflows.
 
 **Open to radar perception, algorithm research, and research engineering roles.** Available to start now; Ph.D. completion expected **June 2027**.
 
 [Email me](mailto:zhao.xuan@ieee.org) · [Selected work](#selected-work) · [Publications](#selected-publications)
+
 ## Selected work
 
-### Physics-informed GPR imaging platform
+### TRiS-GPR — Physics-informed GPR imaging and 3D reconstruction platform
 
-**Project architect · April 2024 – April 2025**
+**Algorithm & architecture lead · April 2024 – November 2026**
 
-Built a Python application connecting radar data import, automated preprocessing, physics-informed inversion, and interactive visualization. The platform reconstructs underground structures and estimates dielectric properties, with cross-platform interfaces for managing datasets, running models, and inspecting results.
+Built a cross-platform Python desktop application (`PySide6` / `PyVista`) connecting multi-format radar import, 2D signal preprocessing, physics-informed variational inversion with Monte Carlo uncertainty estimation, 3D root-system reconstruction, and quantitative reporting.
 
-[Explore TRS — Tree Root Software](https://tris.realxuan.site)
+[Explore TRiS-GPR](https://tris.realxuan.site)
 
-### DLTools — Python tools for ML workflows
+### gprTorch — Differentiable GPR FDTD simulator and full-waveform inversion toolbox
 
-A public toolkit for data preprocessing and postprocessing across radar, computer vision, and signal-processing workflows. Its GPR utilities read and align `.DZT` radar files and export arrays to `.mat` or `.npy`. The repository includes installation instructions, usage examples, and tests.
+**Author · 2026**
+
+Built a pure-PyTorch 2D/3D Yee-FDTD electromagnetic simulator and 2D full-waveform inversion (FWI) research library running natively on CPU, CUDA, and Apple Silicon MPS with zero custom C++/CUDA compilation. Supports heterogeneous media, multi-pole Debye dispersion, PEC masks, and medium-adaptive CPML boundaries; quantitatively validated against `gprMax 3.1.7` (`< 0.1%` relative L2 waveform error, Pearson `r = 0.9999998`), with exact time-segment gradient checkpointing (~1.4–1.6 GiB peak RAM on 60-trace FWI benchmarks), multi-scale frequency continuation, projected box constraints, and 98 automated physics and gradient tests.
+
+### DLPreflight — Preflight checks and runtime diagnostics for deep learning
+
+**Author · 2026**
+
+Built a non-invasive CLI, sidecar Python library, and native MCP server (`pip install dlpreflight`) that catches silent training failures before multi-hour GPU runs. Combines a zero-dependency standard-library core with lazy PyTorch/Vision/MCP extras for streaming `SHA-256` + 64-bit `dHash` split-leakage auditing, 1-batch overfit and gradient-flow smoke tests, binary-search max safe `batch_size` probing, LR range tests, and layer-level `NaN`/`Inf` watchdog hooks—guaranteeing zero state pollution (`preserve_state` restores weights, module modes, gradients, and RNG states).
+
+[Explore DLPreflight on GitHub (`real-Xuan/DLTools`)](https://github.com/real-Xuan/DLTools)
 
 ### Multisource sensing and validation
 
