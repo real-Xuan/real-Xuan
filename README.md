@@ -16,9 +16,9 @@ I'm a Ph.D. researcher developing differentiable electromagnetic solvers, physic
 
 Built a cross-platform Python desktop application (`PySide6` / `PyVista`) connecting multi-format radar import, 2D signal preprocessing, physics-informed variational inversion with Monte Carlo uncertainty estimation, 3D root-system reconstruction, and quantitative reporting.
 
-| 3D root reconstruction & structural extrapolation | Quantitative phenotypic metrics & reporting |
-| :---: | :---: |
-| ![TRiS-GPR 3D root reconstruction](assets/tris_3d.jpg) | ![TRiS-GPR quantitative metrics](assets/tris_metrics.jpg) |
+<p align="center">
+  <img src="assets/tris_3d.jpg" alt="TRiS-GPR 3D root reconstruction" width="80%">
+</p>
 
 [Explore TRiS-GPR](https://tris.realxuan.site)
 
@@ -30,7 +30,7 @@ Built a pure-PyTorch 2D/3D Yee-FDTD electromagnetic simulator and 2D full-wavefo
 
 | Forward validation vs. `gprMax 3.1.7` (`Ez` rel. L2 = `0.070%`) | 60-trace 2D FWI subsurface air-void recovery (`1.56 GiB` peak RAM) |
 | :---: | :---: |
-| ![gprTorch vs gprMax 3.1.7 B-scan validation](assets/gprtorch_bscan_compare.png) | ![gprTorch 60-trace 2D FWI void recovery](assets/gprtorch_fwi_void.png) |
+| <img src="assets/gprtorch_bscan_compare.png" alt="gprTorch vs gprMax 3.1.7 B-scan validation" width="100%" height="240" style="object-fit: contain;"> | <img src="assets/gprtorch_fwi_void.png" alt="gprTorch 60-trace 2D FWI void recovery" width="100%" height="240" style="object-fit: contain;"> |
 
 ### DLPreflight — Preflight checks and runtime diagnostics for deep learning
 
@@ -40,7 +40,7 @@ Built a non-invasive CLI, sidecar Python library, and native MCP server (`pip in
 
 ![DLPreflight 30-second sabotage demo](assets/dlpreflight_demo.svg)
 
-[Explore DLPreflight on GitHub (`real-Xuan/DLTools`)](https://github.com/real-Xuan/DLTools)
+[Explore DLPreflight on GitHub (`real-Xuan/DLPreflights`)](https://github.com/real-Xuan/DLPreflights)
 
 ### Multisource sensing and validation
 
